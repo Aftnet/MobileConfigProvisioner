@@ -1,17 +1,18 @@
 ﻿using Android.Content;
 using Android.Views;
-using AndroidX.AppCompat.Widget;
-using MvvmCross;
-using MvvmCross.Platforms.Android.Binding;
+using Microsoft.Extensions.DependencyInjection;
+using MvvmCross.Hosting;
+using MvvmCross.Platforms.Android.Presenters.Attributes;
 using MvvmCross.Platforms.Android.Views;
 using Provisioner.Android.Services;
 using Provisioner.Shared.Services;
 using System.Diagnostics.CodeAnalysis;
-using static Android.Views.ViewGroup;
 
 namespace Provisioner.Android.Views
 {
+    [MvxActivityPresentation]
     [Activity(Label = "@string/app_name", MainLauncher = true)]
+    [RequiresUnreferencedCode("")]
     public class Main : MvxActivity<Shared.ViewModels.Main>, View.IOnApplyWindowInsetsListener
     {
         protected override void OnCreate(Bundle? savedInstanceState)
@@ -57,17 +58,17 @@ namespace Provisioner.Android.Views
         {
             base.OnStart();
 
-            var profilePicker = Mvx.IoCProvider?.GetSingleton<IProfilePicker>() as ProfilePicker ?? throw new ApplicationException();
+            var profilePicker = MvxHost.Current?.Services.GetRequiredService<IProfilePicker>() as ProfilePicker ?? throw new ApplicationException();
             profilePicker.Activity = this;
-            var wifiProvisioner = Mvx.IoCProvider?.GetSingleton<IWifiProvisioner>() as WifiProvisioner ?? throw new ApplicationException();
+            var wifiProvisioner = MvxHost.Current?.Services.GetRequiredService<IWifiProvisioner>() as WifiProvisioner ?? throw new ApplicationException();
             wifiProvisioner.Activity = this;
         }
 
         protected override void OnStop()
         {
-            var profilePicker = Mvx.IoCProvider?.GetSingleton<IProfilePicker>() as ProfilePicker ?? throw new ApplicationException();
+            var profilePicker = MvxHost.Current?.Services.GetRequiredService<IProfilePicker>() as ProfilePicker ?? throw new ApplicationException();
             profilePicker.Activity = null;
-            var wifiProvisioner = Mvx.IoCProvider?.GetSingleton<IWifiProvisioner>() as WifiProvisioner ?? throw new ApplicationException();
+            var wifiProvisioner = MvxHost.Current?.Services.GetRequiredService<IWifiProvisioner>() as WifiProvisioner ?? throw new ApplicationException();
             wifiProvisioner.Activity = null;
 
             base.OnStop();
@@ -75,9 +76,9 @@ namespace Provisioner.Android.Views
 
         protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
         {
-            var profilePicker = Mvx.IoCProvider?.GetSingleton<IProfilePicker>() as ProfilePicker ?? throw new ApplicationException();
+            var profilePicker = MvxHost.Current?.Services.GetRequiredService<IProfilePicker>() as ProfilePicker ?? throw new ApplicationException();
             profilePicker.OnActivityResult(requestCode, resultCode, data);
-            var wifiProvisioner = Mvx.IoCProvider?.GetSingleton<IWifiProvisioner>() as WifiProvisioner ?? throw new ApplicationException();
+            var wifiProvisioner = MvxHost.Current?.Services.GetRequiredService<IWifiProvisioner>() as WifiProvisioner ?? throw new ApplicationException();
             wifiProvisioner.OnActivityResult(requestCode, resultCode, data);
 
             base.OnActivityResult(requestCode, resultCode, data);

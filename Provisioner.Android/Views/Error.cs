@@ -1,6 +1,7 @@
 ﻿using Android.Content;
 using Android.Views;
 using MvvmCross;
+using MvvmCross.Platforms.Android.Presenters.Attributes;
 using MvvmCross.Platforms.Android.Views;
 using Provisioner.Android.Services;
 using Provisioner.Shared.Services;
@@ -8,6 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Provisioner.Android.Views
 {
+    [MvxActivityPresentation]
     [Activity(Label = "@string/header_view_error")]
     [RequiresUnreferencedCode("")]
     public class Error : MvxActivity<Shared.ViewModels.Error>, View.IOnApplyWindowInsetsListener
