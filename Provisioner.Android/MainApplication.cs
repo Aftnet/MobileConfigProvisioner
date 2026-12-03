@@ -29,7 +29,7 @@ public class MainApplication : MvxAndroidApplication
                 services.AddSingleton<IProfileDecoder, ProfileDecoder>();
                 services.AddSingleton<IProfilePicker>(new ProfilePicker(ApplicationContext));
                 services.AddSingleton<IWifiProvisioner>(new WifiProvisioner(ApplicationContext));
-                //services.AddTransient<MvxNavigationService>();
+                services.AddMvxBindings();
                 services.AddLogging(l => l.AddSerilog());
                 services.AddMvxViewModels(typeof(Shared.ViewModels.Main).Assembly);
                 services.AddMvxAndroidViews(typeof(MainApplication).Assembly);
